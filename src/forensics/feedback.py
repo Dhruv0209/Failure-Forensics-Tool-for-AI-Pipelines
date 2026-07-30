@@ -8,9 +8,15 @@ import time
 
 
 class EvalDataset:
-    def __init__(self, path: str = "data/eval_dataset.jsonl"):
+    def __init__(self, path: str = None):
+        import tempfile
+        is_serverless = os.environ.get("VERCEL") or not os.access(".", os.W_OK)
+        if path is None:
+            path = os.path.join(tempfile.gettempdir(), "eval_dataset.jsonl") if is_serverless else "data/eval_dataset.jsonl"
         self.path = path
-        os.makedirs(os.path.dirname(path), exist_ok=True)
+        dir_name = os.path.dirname(path)
+        if dir_name:
+            os.makedirs(dir_name, exist_ok=True)
 
     def add_case(self, trace: dict, diagnosis: dict,
                  corrected_output: str | None = None) -> dict:

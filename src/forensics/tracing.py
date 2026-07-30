@@ -77,7 +77,14 @@ def instrumented(step_name: str):
 class TraceStore:
     """JSON trace files plus a queryable SQLite index."""
 
-    def __init__(self, db_path: str = "traces.db", trace_dir: str = "traces"):
+    def __init__(self, db_path: str = None, trace_dir: str = None):
+        import tempfile
+        is_serverless = os.environ.get("VERCEL") or not os.access(".", os.W_OK)
+        if trace_dir is None:
+            trace_dir = os.path.join(tempfile.gettempdir(), "traces") if is_serverless else "traces"
+        if db_path is None:
+            db_path = os.path.join(tempfile.gettempdir(), "traces.db") if is_serverless else "traces.db"
+
         self.trace_dir = trace_dir
         os.makedirs(trace_dir, exist_ok=True)
         self.conn = sqlite3.connect(db_path, check_same_thread=False)
