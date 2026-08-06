@@ -1,4 +1,4 @@
-#GlitchLens -  Failure Forensics Tool for AI Pipelines
+# **GlitchLens** — Failure Forensics Tool for AI Pipelines
 
 An observability layer for multi-step AI pipelines that traces every intermediate step, identifies exactly where failures originate when the final output is bad, and feeds flagged failures back into a growing evaluation dataset.
 
